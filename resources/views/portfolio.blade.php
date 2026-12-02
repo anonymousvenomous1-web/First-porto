@@ -16,7 +16,7 @@
     <a class="skip-link" href="#main-content">Langsung ke konten</a>
 
     <div class="site-backdrop" aria-hidden="true">
-        <canvas id="parallax-stars-canvas" width="1440" height="900"></canvas>
+        <canvas id="atomic-mist-canvas" width="1440" height="900"></canvas>
     </div>
 
     <header class="site-header">
@@ -56,19 +56,19 @@
     <main id="main-content">
         <section class="hero" id="top" aria-labelledby="hero-title">
             <div class="hero-copy">
-                <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Portofolio pribadi <span>/</span> Kikii</p>
-                <h1 id="hero-title">Membangun web yang <em>terasa matang.</em></h1>
+                <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Halo, saya Kiki.</p>
+                <h1 id="hero-title">Saya membuat <em>website.</em></h1>
                 <p class="hero-intro">
-                    Saya Kikii, pengembang web full-stack. Saya merancang pengalaman digital yang tertata, responsif, dan nyaman digunakan.
+                    Saya pengembang web full-stack dari Jawa Barat. Di sini saya menyimpan beberapa proyek yang pernah saya kerjakan.
                 </p>
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#projects">Lihat karya</a>
-                    <a class="button button-quiet" href="#contact">Ceritakan idemu</a>
+                    <a class="button button-primary" href="#projects">Lihat proyek</a>
+                    <a class="button button-quiet" href="#contact">Hubungi saya</a>
                 </div>
             </div>
 
             <div class="hero-foot">
-                <p class="hero-caption">Desain yang jernih. Teknologi yang tepat guna.</p>
+                <p class="hero-caption">Latar bergerak mengikuti pointer. Kamu bisa menjedanya kapan saja.</p>
                 <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
                     <span class="motion-toggle-icon" aria-hidden="true"></span>
                     <span id="motion-toggle-label">Jeda gerak</span>
@@ -81,9 +81,9 @@
             <div class="section-heading">
                 <div>
                     <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Pilihan karya</p>
-                    <h2 id="projects-title">Proyek dengan <em>tujuan yang jelas.</em></h2>
+                    <h2 id="projects-title">Yang pernah <em>saya buat.</em></h2>
                 </div>
-                <p class="section-intro">Setiap proyek dimulai dari kebutuhan yang nyata, lalu dibangun dengan struktur dan pengalaman yang saling mendukung.</p>
+                <p class="section-intro">Buka ringkasannya, atau langsung kunjungi situs proyeknya.</p>
             </div>
 
             @if ($projects->isNotEmpty())
@@ -144,7 +144,7 @@
                                     data-project="{{ json_encode($projectPayload, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG) }}"
                                 >Lihat detail</button>
                                 @if ($project->demo_url)
-                                    <a class="project-external-link" href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka situs {{ $project->title }}">Situs</a>
+                                    <a class="project-external-link" href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka pratinjau langsung {{ $project->title }} di tab baru">{{ $project->demo_url }}</a>
                                 @endif
                                 @if ($project->github_url)
                                     <a class="project-external-link" href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat kode sumber {{ $project->title }}">Kode</a>
@@ -166,7 +166,7 @@
                 <div class="project-empty-state">
                     <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Daftar karya</p>
                     <h3>Belum ada karya yang ditampilkan.</h3>
-                    <p>Sementara itu, kamu bisa menghubungi saya untuk membicarakan ide atau kebutuhan proyek.</p>
+                    <p>Belum ada proyek di sini. Kalau ada yang ingin ditanyakan, kirim pesan.</p>
                     <a class="text-link" href="#contact">Hubungi saya</a>
                 </div>
             @endif
@@ -175,22 +175,22 @@
         <section class="section approach-section" id="approach" aria-labelledby="approach-title">
             <div class="approach-intro">
                 <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Cara saya bekerja</p>
-                <h2 id="approach-title">Teknologi mengikuti <em>kebutuhan manusia.</em></h2>
-                <p>Saya memilih alat berdasarkan pekerjaan yang perlu diselesaikan. Hasilnya harus mudah dipahami, dirawat, dan digunakan di berbagai ukuran layar.</p>
+                <h2 id="approach-title">Alat yang saya pakai, <em>dan alasannya.</em></h2>
+                <p>Saya memilih teknologi sesuai kebutuhan proyek. Untuk aplikasi, saya banyak menggunakan Laravel dan PHP. Untuk antarmuka, HTML, Tailwind CSS, dan JavaScript.</p>
             </div>
 
             <dl class="approach-details">
                 <div>
-                    <dt>Fondasi</dt>
-                    <dd>Laravel dan PHP untuk membangun alur aplikasi serta mengelola data.</dd>
+                    <dt>Aplikasi</dt>
+                    <dd>Laravel dan PHP untuk mengatur alur aplikasi.</dd>
                 </div>
                 <div>
                     <dt>Antarmuka</dt>
                     <dd>HTML, Tailwind CSS, dan JavaScript untuk pengalaman yang responsif dan jelas.</dd>
                 </div>
                 <div>
-                    <dt>Perhatian</dt>
-                    <dd>Semantik, aksesibilitas, dan pengujian ikut dipertimbangkan sejak awal.</dd>
+                    <dt>Hal kecil</dt>
+                    <dd>Semantik, aksesibilitas, dan pengujian juga saya perhatikan.</dd>
                 </div>
             </dl>
         </section>
@@ -198,8 +198,8 @@
         <section class="section contact-section" id="contact" aria-labelledby="contact-title">
             <div class="contact-intro">
                 <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Kontak</p>
-                <h2 id="contact-title">Mari mulai dari <em>percakapan.</em></h2>
-                <p>Punya ide, pertanyaan, atau kebutuhan proyek? Kirim pesan. Saya akan membalas melalui email yang kamu cantumkan.</p>
+                <h2 id="contact-title">Ada yang ingin <em>dibicarakan?</em></h2>
+                <p>Kirim pesan lewat formulir ini, atau tulis langsung ke email saya.</p>
                 <a class="contact-email" href="mailto:gamergoblin889@gmail.com">gamergoblin889@gmail.com</a>
                 <p class="contact-location">Jawa Barat, Indonesia</p>
             </div>
@@ -262,7 +262,7 @@
             <span class="wordmark-symbol" aria-hidden="true">K</span>
             <span>Kikii<span class="wordmark-domain">.dev</span></span>
         </a>
-        <p>Dirancang dan dibangun dengan perhatian pada detail.</p>
+        <p>Dibuat oleh Kiki, di Jawa Barat.</p>
         <a class="footer-top-link" href="#top">Kembali ke atas</a>
     </footer>
 
@@ -289,7 +289,7 @@
             </div>
             <div class="modal-tech-stack" id="modal-project-tech-stack"></div>
             <div class="modal-links">
-                <a class="button button-primary" id="modal-project-demo" target="_blank" rel="noopener noreferrer" hidden>Buka situs</a>
+                <a class="button button-primary" id="modal-project-demo" target="_blank" rel="noopener noreferrer" hidden>Pratinjau langsung</a>
                 <a class="button button-quiet" id="modal-project-github" target="_blank" rel="noopener noreferrer" hidden>Lihat kode</a>
             </div>
             <p class="modal-error" id="modal-project-error" role="status" hidden>Detail proyek tidak dapat dimuat. Tutup jendela ini lalu coba lagi.</p>

@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectModal();
     initContactForm();
     initScrollReveal();
-    initParticleWaves();
+    initAtomicMist();
 });
 
 function initMobileNav() {
@@ -46,6 +46,13 @@ function initMobileNav() {
 
     menu.addEventListener('click', (event) => {
         if (event.target === menu) {
+            closeMenu();
+        }
+    });
+
+    menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
             closeMenu();
         }
     });
@@ -250,6 +257,12 @@ function initProjectModal() {
             modal.close();
         }
     });
+    modal.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            modal.close();
+        }
+    });
     modal.addEventListener('close', () => {
         document.body.classList.remove('dialog-open');
         returnFocus?.focus();
@@ -398,8 +411,8 @@ function initScrollReveal() {
     items.forEach((item) => observer.observe(item));
 }
 
-function initParticleWaves() {
-    const canvas = document.getElementById('parallax-stars-canvas');
+function initAtomicMist() {
+    const canvas = document.getElementById('atomic-mist-canvas');
     if (!(canvas instanceof HTMLCanvasElement)) {
         return;
     }
@@ -414,7 +427,13 @@ function initParticleWaves() {
     const motionToggle = document.getElementById('motion-toggle');
     const motionLabel = document.getElementById('motion-toggle-label');
     const particles = [];
-    const pointer = { x: 0, y: 0, active: false, lastMovedAt: 0, waveStartedAt: 0 };
+    const clouds = [
+        { x: 0.16, y: 0.3 },
+        { x: 0.76, y: 0.24 },
+        { x: 0.67, y: 0.72 },
+        { x: 0.25, y: 0.82 },
+    ];
+    const pointer = { x: 0, y: 0, active: false, lastMovedAt: 0 };
     let width = 0;
     let height = 0;
     let pixelRatio = 1;
@@ -425,19 +444,22 @@ function initParticleWaves() {
     let isPaused = motionPreference.matches;
 
     function createParticle() {
-        const depth = Math.random();
-        const layer = depth > 0.82 ? 3 : depth > 0.45 ? 2 : 1;
+        const cloud = clouds[Math.floor(Math.random() * clouds.length)];
+        const spread = Math.sqrt(Math.random()) * 0.34;
+        const angle = Math.random() * Math.PI * 2;
+        const isWarm = Math.random() < 0.035;
 
         return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            radius: layer === 3 ? 1 + Math.random() * 0.8 : layer === 2 ? 0.65 + Math.random() * 0.5 : 0.35 + Math.random() * 0.35,
-            alpha: layer === 3 ? 0.62 : layer === 2 ? 0.38 : 0.22,
-            layer,
-            parallax: layer * 0.025,
-            driftX: (Math.random() - 0.5) * 0.12,
-            driftY: (Math.random() - 0.5) * 0.1,
+            x: Math.min(width, Math.max(0, (cloud.x + Math.cos(angle) * spread) * width)),
+            y: Math.min(height, Math.max(0, (cloud.y + Math.sin(angle) * spread) * height)),
+            radius: 20 + Math.random() * 52,
+            alpha: 0.08 + Math.random() * 0.08,
+            layer: 1 + Math.floor(Math.random() * 3),
+            parallax: 0.018 + Math.random() * 0.035,
+            driftX: (Math.random() - 0.5) * 0.16,
+            driftY: (Math.random() - 0.5) * 0.14,
             phase: Math.random() * Math.PI * 2,
+            color: isWarm ? '240, 201, 103' : '170, 127, 218',
         };
     }
 
@@ -461,13 +483,13 @@ function initParticleWaves() {
             });
         }
 
-        const particleCount = Math.min(140, Math.max(52, Math.round((width * height) / 12000)));
+        const particleCount = Math.min(180, Math.max(72, Math.round((width * height) / 15000)));
         while (particles.length < particleCount) {
             particles.push(createParticle());
         }
         particles.length = particleCount;
 
-        if (isPaused) {
+        if (isPaused || document.hidden) {
             drawFrame(performance.now(), 0);
         }
     }
@@ -477,60 +499,46 @@ function initParticleWaves() {
         scrollPosition += (targetScrollPosition - scrollPosition) * 0.075;
 
         const pointerEnergy = pointer.active
-            ? Math.max(0, 1 - (time - pointer.lastMovedAt) / 1000)
+            ? Math.max(0, 1 - (time - pointer.lastMovedAt) / 1600)
             : 0;
-        const waveAge = pointer.active ? Math.max(0, time - pointer.waveStartedAt) : Infinity;
-        const waveRadius = Math.min(Math.max(width, height) * 0.7, waveAge * 0.34);
         const centerX = pointer.x;
         const centerY = pointer.y;
 
-        if (pointerEnergy > 0 && waveAge < 2200) {
-            const waveOpacity = Math.max(0, 1 - waveAge / 2200) * pointerEnergy;
-            context.beginPath();
-            context.arc(centerX, centerY, waveRadius, 0, Math.PI * 2);
-            context.strokeStyle = `rgba(216, 185, 135, ${waveOpacity * 0.17})`;
-            context.lineWidth = 0.8;
-            context.stroke();
-        }
-
+        context.save();
+        context.globalCompositeOperation = 'screen';
         particles.forEach((particle) => {
-            if (frameScale > 0) {
-                particle.x += particle.driftX * frameScale;
-                particle.y += particle.driftY * frameScale;
-
-                if (particle.x < -2) particle.x = width + 2;
-                if (particle.x > width + 2) particle.x = -2;
-                if (particle.y < -2) particle.y = height + 2;
-                if (particle.y > height + 2) particle.y = -2;
-            }
-
-            const pointerOffsetX = pointer.active ? (centerX / width - 0.5) * particle.layer * 16 : 0;
-            const pointerOffsetY = pointer.active ? (centerY / height - 0.5) * particle.layer * 12 : 0;
             const scrollOffsetY = (scrollPosition * particle.parallax) % Math.max(height, 1);
-            let drawX = particle.x + pointerOffsetX;
-            let drawY = (particle.y - scrollOffsetY + pointerOffsetY + height) % height;
-            let alpha = particle.alpha;
+            const pointerOffsetX = pointer.active ? (centerX / width - 0.5) * particle.layer * 14 : 0;
+            const pointerOffsetY = pointer.active ? (centerY / height - 0.5) * particle.layer * 10 : 0;
+            const drawX = particle.x + pointerOffsetX;
+            const drawY = (particle.y - scrollOffsetY + pointerOffsetY + height) % height;
+            const deltaX = drawX - centerX;
+            const deltaY = drawY - centerY;
+            const distance = Math.max(1, Math.hypot(deltaX, deltaY));
+            const proximity = pointerEnergy * Math.max(0, 1 - distance / 260);
 
-            if (pointerEnergy > 0) {
-                const dx = drawX - centerX;
-                const dy = drawY - centerY;
-                const distance = Math.max(1, Math.hypot(dx, dy));
-                const proximity = Math.max(0, 1 - distance / 210);
-                const ringStrength = Math.exp(-Math.abs(distance - waveRadius) / 42)
-                    * Math.max(0, 1 - waveAge / 2200);
-                const displacement = proximity * pointerEnergy * 8 + ringStrength * 12;
+            if (frameScale > 0) {
+                const swirl = proximity * 0.65;
+                particle.x += (particle.driftX - (deltaY / distance) * swirl) * frameScale;
+                particle.y += (particle.driftY + (deltaX / distance) * swirl) * frameScale;
 
-                drawX += (dx / distance) * displacement;
-                drawY += (dy / distance) * displacement;
-                alpha = Math.min(0.9, alpha + proximity * pointerEnergy * 0.34 + ringStrength * 0.32);
+                if (particle.x < -particle.radius) particle.x = width + particle.radius;
+                if (particle.x > width + particle.radius) particle.x = -particle.radius;
+                if (particle.y < -particle.radius) particle.y = height + particle.radius;
+                if (particle.y > height + particle.radius) particle.y = -particle.radius;
             }
 
-            const twinkle = 0.86 + Math.sin(time * 0.0012 + particle.phase) * 0.14;
-            context.beginPath();
-            context.arc(drawX, drawY, particle.radius, 0, Math.PI * 2);
-            context.fillStyle = `rgba(241, 220, 184, ${alpha * twinkle})`;
-            context.fill();
+            const drift = Math.sin(time * 0.00022 + particle.phase) * 2.5;
+            const radius = particle.radius * (1 + proximity * 0.16);
+            const alpha = Math.min(0.28, particle.alpha + proximity * 0.12);
+            const mist = context.createRadialGradient(drawX + drift, drawY, 0, drawX + drift, drawY, radius);
+            mist.addColorStop(0, `rgba(${particle.color}, ${alpha})`);
+            mist.addColorStop(0.42, `rgba(${particle.color}, ${alpha * 0.42})`);
+            mist.addColorStop(1, `rgba(${particle.color}, 0)`);
+            context.fillStyle = mist;
+            context.fillRect(drawX + drift - radius, drawY - radius, radius * 2, radius * 2);
         });
+        context.restore();
     }
 
     function renderFrame(time) {
@@ -586,14 +594,10 @@ function initParticleWaves() {
 
     window.addEventListener('pointermove', (event) => {
         const now = performance.now();
-        const movedDistance = Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
         pointer.x = event.clientX;
         pointer.y = event.clientY;
         pointer.active = true;
         pointer.lastMovedAt = now;
-        if (movedDistance > 5) {
-            pointer.waveStartedAt = now;
-        }
     }, { passive: true });
 
     window.addEventListener('pointerdown', (event) => {
@@ -601,7 +605,6 @@ function initParticleWaves() {
         pointer.y = event.clientY;
         pointer.active = true;
         pointer.lastMovedAt = performance.now();
-        pointer.waveStartedAt = pointer.lastMovedAt;
     }, { passive: true });
 
     window.addEventListener('pointerout', (event) => {

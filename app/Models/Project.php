@@ -49,6 +49,7 @@ class Project extends Model
             'full-stack' => 'Full-Stack Web App',
             'backend-api' => 'Backend & API',
             'dev-tool' => 'Developer Tool',
+            'personal-site' => 'Situs Pribadi',
             default => ucfirst(str_replace('-', ' ', $this->category)),
         };
     }

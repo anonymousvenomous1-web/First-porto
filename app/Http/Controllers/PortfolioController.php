@@ -38,6 +38,7 @@ class PortfolioController extends Controller
             'full-stack' => 'Aplikasi Web ('.$projects->where('category', 'full-stack')->count().')',
             'backend-api' => 'Backend & API ('.$projects->where('category', 'backend-api')->count().')',
             'dev-tool' => 'Alat & Utilitas ('.$projects->where('category', 'dev-tool')->count().')',
+            'personal-site' => 'Situs Pribadi ('.$projects->where('category', 'personal-site')->count().')',
         ];
 
         return view('portfolio', [

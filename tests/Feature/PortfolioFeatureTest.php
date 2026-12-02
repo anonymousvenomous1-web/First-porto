@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\ContactMessageReceived;
 use App\Models\Project;
+use Database\Seeders\ProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -23,7 +24,7 @@ class PortfolioFeatureTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Telemetry Hub');
-        $response->assertSee('id="parallax-stars-canvas"', false);
+        $response->assertSee('id="atomic-mist-canvas"', false);
         $response->assertViewHas('projects');
         $response->assertViewHas('categories');
     }
@@ -35,6 +36,20 @@ class PortfolioFeatureTest extends TestCase
         $response->assertOk();
         $response->assertSee('Belum ada karya yang ditampilkan.');
         $response->assertDontSee('LogPulse');
+    }
+
+    public function test_seeded_personal_site_has_a_live_preview(): void
+    {
+        $this->seed(ProjectSeeder::class);
+        $this->seed(ProjectSeeder::class);
+
+        $response = $this->get(route('portfolio.index'));
+
+        $response->assertOk();
+        $response->assertSee('Paksadita Paksi');
+        $response->assertSee('href="https://mrizqys.web.id"', false);
+        $response->assertSee('Situs Pribadi');
+        $this->assertDatabaseCount('projects', 1);
     }
 
     public function test_single_project_json_endpoint_returns_project_details(): void
