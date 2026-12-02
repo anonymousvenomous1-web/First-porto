@@ -23,8 +23,18 @@ class PortfolioFeatureTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Telemetry Hub');
+        $response->assertSee('id="parallax-stars-canvas"', false);
         $response->assertViewHas('projects');
         $response->assertViewHas('categories');
+    }
+
+    public function test_portfolio_page_shows_empty_state_when_no_projects_exist(): void
+    {
+        $response = $this->get(route('portfolio.index'));
+
+        $response->assertOk();
+        $response->assertSee('Belum ada karya yang ditampilkan.');
+        $response->assertDontSee('LogPulse');
     }
 
     public function test_single_project_json_endpoint_returns_project_details(): void

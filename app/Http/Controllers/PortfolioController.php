@@ -20,14 +20,17 @@ class PortfolioController extends Controller
      */
     public function index(Request $request): View
     {
+        $projectsUnavailable = false;
+
         try {
             $projects = Project::query()
                 ->orderBy('sort_order')
                 ->orderBy('id')
                 ->get();
         } catch (\Throwable $e) {
-            Log::warning('Database connection failed, using fallback projects: '.$e->getMessage());
+            Log::warning('Database connection failed while loading portfolio projects: '.$e->getMessage());
             $projects = collect();
+            $projectsUnavailable = true;
         }
 
         $categories = [
@@ -40,6 +43,7 @@ class PortfolioController extends Controller
         return view('portfolio', [
             'projects' => $projects,
             'categories' => $categories,
+            'projectsUnavailable' => $projectsUnavailable,
         ]);
     }
 
