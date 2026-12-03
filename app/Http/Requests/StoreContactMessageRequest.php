@@ -37,8 +37,8 @@ class StoreContactMessageRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Please provide your name so I know who is reaching out.',
-            'email.required' => 'A valid email address is required so I can reply back.',
+            'name.required' => 'Please enter your name so I know who is getting in touch.',
+            'email.required' => 'Please provide an email address so I can reply.',
             'email.email' => 'Please enter a valid email address.',
             'subject.required' => 'Please include a brief subject for your message.',
             'message.required' => 'Please write your message or project inquiry.',

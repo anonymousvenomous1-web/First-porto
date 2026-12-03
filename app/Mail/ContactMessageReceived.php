@@ -28,7 +28,7 @@ class ContactMessageReceived extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Pesan Baru dari Portfolio: '.$this->contactMessage->subject,
+            subject: 'New message from the portfolio: '.$this->contactMessage->subject,
             replyTo: [
                 new Address($this->contactMessage->email, $this->contactMessage->name),
             ],

@@ -23,6 +23,9 @@ class PortfolioFeatureTest extends TestCase
         $response = $this->get(route('portfolio.index'));
 
         $response->assertOk();
+        $response->assertSee('lang="en"', false);
+        $response->assertSee('Hello,');
+        $response->assertSee('Selected work');
         $response->assertSee('Telemetry Hub');
         $response->assertSee('id="atomic-mist-canvas"', false);
         $response->assertViewHas('projects');
@@ -34,7 +37,7 @@ class PortfolioFeatureTest extends TestCase
         $response = $this->get(route('portfolio.index'));
 
         $response->assertOk();
-        $response->assertSee('Belum ada karya yang ditampilkan.');
+        $response->assertSee('No projects to show yet.');
         $response->assertDontSee('LogPulse');
     }
 
@@ -48,7 +51,8 @@ class PortfolioFeatureTest extends TestCase
         $response->assertOk();
         $response->assertSee('Paksadita Paksi');
         $response->assertSee('href="https://mrizqys.web.id"', false);
-        $response->assertSee('Situs Pribadi');
+        $response->assertSee('Personal Website');
+        $response->assertSee('A personal website with stories, projects, and a Spotify playlist.');
         $this->assertDatabaseCount('projects', 1);
     }
 
@@ -80,7 +84,7 @@ class PortfolioFeatureTest extends TestCase
             ->post(route('portfolio.contact.store'), $payload);
 
         $response->assertRedirect(route('portfolio.index').'#contact');
-        $response->assertSessionHas('success');
+        $response->assertSessionHas('success', 'Thanks for getting in touch, Jane Cooper! I have received your message and will reply to jane@example.com as soon as I can.');
 
         $this->assertDatabaseHas('contact_messages', [
             'name' => 'Jane Cooper',
@@ -104,6 +108,7 @@ class PortfolioFeatureTest extends TestCase
         $response->assertJson([
             'success' => true,
         ]);
+        $response->assertJsonPath('message', 'Thanks for getting in touch, Devon Lane! I have received your message and will reply to devon@example.com as soon as I can.');
 
         $this->assertDatabaseHas('contact_messages', [
             'email' => 'devon@example.com',
@@ -126,7 +131,11 @@ class PortfolioFeatureTest extends TestCase
         $response->assertCreated();
 
         Mail::assertSent(ContactMessageReceived::class, function ($mail) {
+            $mail->assertSeeInHtml('Hello Kiki, you have a new message from your portfolio');
+            $mail->assertSeeInText('Hello Kiki, you have a new message from your portfolio');
+
             return $mail->hasTo('gamergoblin889@gmail.com')
+                && $mail->envelope()->subject === 'New message from the portfolio: Project Inquiry'
                 && $mail->contactMessage->email === 'visitor@example.com'
                 && $mail->contactMessage->subject === 'Project Inquiry';
         });
@@ -138,6 +147,7 @@ class PortfolioFeatureTest extends TestCase
 
         $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['name', 'email', 'subject', 'message']);
+        $response->assertJsonPath('errors.name.0', 'Please enter your name so I know who is getting in touch.');
     }
 
     public function test_contact_form_rejects_honeypot_field(): void

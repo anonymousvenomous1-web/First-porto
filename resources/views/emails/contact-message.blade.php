@@ -1,24 +1,27 @@
 <x-mail::message>
-# Halo Kikii, ada pesan baru dari pengunjung portfolio!
+# Hello Kiki, you have a new message from your portfolio
 
-Seseorang baru saja mengirimkan pesan melalui formulir kontak di website portfolio kamu. Berikut detailnya:
+Someone has sent you a message through the contact form on your portfolio website. Here are the details:
 
 <x-mail::panel>
-**Nama Pengirim:** {{ $contactMessage->name }}  
-**Alamat Email:** [{{ $contactMessage->email }}](mailto:{{ $contactMessage->email }})  
-**Subjek:** {{ $contactMessage->subject }}  
-**Waktu:** {{ $contactMessage->created_at?->format('d M Y, H:i') ?? now()->format('d M Y, H:i') }}
+**From:** {{ $contactMessage->name }}
+
+**Email address:** [{{ $contactMessage->email }}](mailto:{{ $contactMessage->email }})
+
+**Subject:** {{ $contactMessage->subject }}
+
+**Received:** {{ $contactMessage->created_at?->format('M j, Y, H:i') ?? now()->format('M j, Y, H:i') }}
 </x-mail::panel>
 
-### Isi Pesan:
+### Message
 {{ $contactMessage->message }}
 
 <x-mail::button :url="'mailto:'.$contactMessage->email">
-Balas ke {{ $contactMessage->name }}
+Reply to {{ $contactMessage->name }}
 </x-mail::button>
 
-*Catatan: Anda juga bisa langsung menekan tombol **Reply** di aplikasi Gmail Anda untuk membalas email ini.*
+You can also reply directly to this email.
 
-Salam hangat,<br>
-**Notifikasi Website Portfolio Kikii**
+Best,<br>
+**Kikii Portfolio Notifications**
 </x-mail::message>

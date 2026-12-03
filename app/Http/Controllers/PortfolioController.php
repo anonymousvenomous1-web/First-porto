@@ -34,11 +34,11 @@ class PortfolioController extends Controller
         }
 
         $categories = [
-            'all' => 'Semua Karya ('.$projects->count().')',
-            'full-stack' => 'Aplikasi Web ('.$projects->where('category', 'full-stack')->count().')',
-            'backend-api' => 'Backend & API ('.$projects->where('category', 'backend-api')->count().')',
-            'dev-tool' => 'Alat & Utilitas ('.$projects->where('category', 'dev-tool')->count().')',
-            'personal-site' => 'Situs Pribadi ('.$projects->where('category', 'personal-site')->count().')',
+            'all' => 'All Projects ('.$projects->count().')',
+            'full-stack' => 'Web Applications ('.$projects->where('category', 'full-stack')->count().')',
+            'backend-api' => 'Backend & APIs ('.$projects->where('category', 'backend-api')->count().')',
+            'dev-tool' => 'Developer Tools ('.$projects->where('category', 'dev-tool')->count().')',
+            'personal-site' => 'Personal Websites ('.$projects->where('category', 'personal-site')->count().')',
         ];
 
         return view('portfolio', [
@@ -86,7 +86,7 @@ class PortfolioController extends Controller
             Log::error('Failed to dispatch contact message email: '.$e->getMessage());
         }
 
-        $successText = 'Terima kasih telah menghubungi, '.$message->name.'! Pesan Anda sudah saya terima dan akan saya balas ke '.$message->email.' secepatnya.';
+        $successText = 'Thanks for getting in touch, '.$message->name.'! I have received your message and will reply to '.$message->email.' as soon as I can.';
 
         if ($request->wantsJson()) {
             return response()->json([

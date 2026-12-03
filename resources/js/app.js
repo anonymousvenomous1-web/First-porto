@@ -113,7 +113,7 @@ function initProjectFilters() {
         }
 
         if (resultsStatus) {
-            resultsStatus.textContent = `Menampilkan ${visibleCount} karya.`;
+            resultsStatus.textContent = `Showing ${visibleCount} projects.`;
         }
 
         if (moveFocus) {
@@ -204,7 +204,7 @@ function initProjectModal() {
 
         try {
             const data = JSON.parse(button.dataset.project || '{}');
-            title.textContent = data.title || 'Detail proyek';
+            title.textContent = data.title || 'Project details';
             category.textContent = data.category || '';
             tagline.textContent = data.tagline || '';
             description.textContent = data.description || '';
@@ -230,10 +230,10 @@ function initProjectModal() {
             });
 
             setExternalLink(demoLink, data.demoUrl, `Buka situs ${data.title}`);
-            setExternalLink(githubLink, data.githubUrl, `Lihat kode sumber ${data.title}`);
+            setExternalLink(githubLink, data.githubUrl, `View the source code for ${data.title}`);
         } catch (error) {
             console.error('Unable to render project details.', error);
-            title.textContent = 'Detail proyek tidak tersedia';
+            title.textContent = 'Project details are unavailable';
             errorMessage.hidden = false;
             architectureWrapper.hidden = true;
             metricsWrapper.hidden = true;
@@ -326,12 +326,12 @@ function initContactForm() {
             submitButton.disabled = true;
         }
         if (buttonText) {
-            buttonText.textContent = 'Mengirim pesan';
+            buttonText.textContent = 'Sending message';
         }
         if (spinner) {
             spinner.hidden = false;
         }
-        showStatus('Pesan sedang dikirim.', 'loading');
+        showStatus('Sending your message...', 'loading');
 
         try {
             const response = await fetch(form.action, {
@@ -346,7 +346,7 @@ function initContactForm() {
 
             if (response.ok && data.success) {
                 form.reset();
-                showStatus(data.message || 'Pesan terkirim. Terima kasih sudah menghubungi saya.', 'success');
+                showStatus(data.message || 'Your message has been sent. Thank you for getting in touch.', 'success');
                 return;
             }
 
@@ -365,21 +365,21 @@ function initContactForm() {
                     field.setAttribute('aria-invalid', 'true');
                     field.setAttribute('aria-describedby', error.id);
                 });
-                showStatus('Periksa kembali pesan yang ditandai sebelum mengirim ulang.', 'error');
+                showStatus('Please review the highlighted fields before trying again.', 'error');
                 return;
             }
 
-            showStatus('Pesan belum terkirim. Silakan coba lagi.', 'error');
+            showStatus('Your message could not be sent. Please try again.', 'error');
         } catch (error) {
             console.error('Unable to submit the contact form.', error);
-            showStatus('Koneksi bermasalah. Periksa jaringan lalu coba kirim lagi.', 'error');
+            showStatus('There was a connection problem. Check your network and try again.', 'error');
         } finally {
             form.removeAttribute('aria-busy');
             if (submitButton) {
                 submitButton.disabled = false;
             }
             if (buttonText) {
-                buttonText.textContent = 'Kirim pesan';
+                buttonText.textContent = 'Send message';
             }
             if (spinner) {
                 spinner.hidden = true;
@@ -427,6 +427,7 @@ function initAtomicMist() {
     const motionToggle = document.getElementById('motion-toggle');
     const motionLabel = document.getElementById('motion-toggle-label');
     const particles = [];
+    const mistColors = ['255, 112, 165', '255, 149, 187', '255, 190, 207'];
     const clouds = [
         { x: 0.16, y: 0.3 },
         { x: 0.76, y: 0.24 },
@@ -447,8 +448,6 @@ function initAtomicMist() {
         const cloud = clouds[Math.floor(Math.random() * clouds.length)];
         const spread = Math.sqrt(Math.random()) * 0.34;
         const angle = Math.random() * Math.PI * 2;
-        const isWarm = Math.random() < 0.035;
-
         return {
             x: Math.min(width, Math.max(0, (cloud.x + Math.cos(angle) * spread) * width)),
             y: Math.min(height, Math.max(0, (cloud.y + Math.sin(angle) * spread) * height)),
@@ -459,7 +458,7 @@ function initAtomicMist() {
             driftX: (Math.random() - 0.5) * 0.16,
             driftY: (Math.random() - 0.5) * 0.14,
             phase: Math.random() * Math.PI * 2,
-            color: isWarm ? '240, 201, 103' : '170, 127, 218',
+            color: mistColors[Math.floor(Math.random() * mistColors.length)],
         };
     }
 
@@ -515,10 +514,13 @@ function initAtomicMist() {
             const deltaX = drawX - centerX;
             const deltaY = drawY - centerY;
             const distance = Math.max(1, Math.hypot(deltaX, deltaY));
-            const proximity = pointerEnergy * Math.max(0, 1 - distance / 260);
+            const proximity = pointerEnergy * Math.max(0, 1 - distance / 300);
+            const wave = pointerEnergy
+                * Math.max(0, 1 - distance / 420)
+                * Math.max(0, Math.sin(distance * 0.025 - time * 0.004));
 
             if (frameScale > 0) {
-                const swirl = proximity * 0.65;
+                const swirl = proximity * 0.7 + wave * 0.2;
                 particle.x += (particle.driftX - (deltaY / distance) * swirl) * frameScale;
                 particle.y += (particle.driftY + (deltaX / distance) * swirl) * frameScale;
 
@@ -528,9 +530,10 @@ function initAtomicMist() {
                 if (particle.y > height + particle.radius) particle.y = -particle.radius;
             }
 
-            const drift = Math.sin(time * 0.00022 + particle.phase) * 2.5;
-            const radius = particle.radius * (1 + proximity * 0.16);
-            const alpha = Math.min(0.28, particle.alpha + proximity * 0.12);
+            const breathing = (Math.sin(time * 0.00055 + particle.phase) + 1) / 2;
+            const drift = Math.sin(time * 0.00022 + particle.phase) * 3.5;
+            const radius = particle.radius * (0.94 + breathing * 0.1 + proximity * 0.16 + wave * 0.1);
+            const alpha = Math.min(0.28, particle.alpha + breathing * 0.015 + proximity * 0.12 + wave * 0.08);
             const mist = context.createRadialGradient(drawX + drift, drawY, 0, drawX + drift, drawY, radius);
             mist.addColorStop(0, `rgba(${particle.color}, ${alpha})`);
             mist.addColorStop(0.42, `rgba(${particle.color}, ${alpha * 0.42})`);
@@ -575,7 +578,7 @@ function initAtomicMist() {
 
         motionToggle.hidden = motionPreference.matches;
         motionToggle.setAttribute('aria-pressed', String(isPaused));
-        motionLabel.textContent = isPaused ? 'Lanjutkan gerak' : 'Jeda gerak';
+        motionLabel.textContent = isPaused ? 'Resume motion' : 'Pause motion';
     }
 
     motionToggle?.addEventListener('click', () => {
