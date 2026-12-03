@@ -21,8 +21,8 @@
 
     <header class="site-header">
         <a class="wordmark" href="{{ route('portfolio.index') }}" aria-label="Kikii, home page">
-            <span class="wordmark-symbol" aria-hidden="true">K</span>
-            <span>Kikii<span class="wordmark-domain">.dev</span></span>
+            <span class="wordmark-symbol" aria-hidden="true">Q</span>
+            <span>Kikii<span class="wordmark-domain">.Laravel</span></span>
         </a>
 
         <nav class="desktop-nav" aria-label="Main navigation">
@@ -42,7 +42,7 @@
 
     <dialog class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
         <div class="mobile-menu-head">
-            <span class="wordmark"><span class="wordmark-symbol" aria-hidden="true">K</span><span>Kikii<span class="wordmark-domain">.dev</span></span></span>
+            <span class="wordmark"><span class="wordmark-symbol" aria-hidden="true">Q</span><span>Kikii<span class="wordmark-domain">.Laravel</span></span></span>
             <button class="text-button" type="button" data-mobile-menu-close>Close</button>
         </div>
         <nav class="mobile-nav" aria-label="Mobile navigation">
