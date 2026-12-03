@@ -26,5 +26,41 @@ class ProjectSeeder extends Seeder
                 'sort_order' => 1,
             ],
         );
+
+        Project::query()->updateOrCreate(
+            ['slug' => 'travelguard'],
+            [
+                'title' => 'Travelguard',
+                'tagline' => 'An accommodation and transport management app.',
+                'category' => 'full-stack',
+                'description' => 'Travelguard is an app for managing accommodation and transport.',
+                'architecture_notes' => null,
+                'key_features' => [],
+                'tech_stack' => [],
+                'github_url' => null,
+                'demo_url' => 'https://mrizqys.web.id/Travel/travel/login.php',
+                'system_metrics' => null,
+                'is_featured' => true,
+                'sort_order' => 2,
+            ],
+        );
+
+        Project::query()->updateOrCreate(
+            ['slug' => 'e-lib'],
+            [
+                'title' => 'E-Lib',
+                'tagline' => 'An app for managing a library system.',
+                'category' => 'full-stack',
+                'description' => 'E-Lib is an app for managing a library system.',
+                'architecture_notes' => null,
+                'key_features' => [],
+                'tech_stack' => [],
+                'github_url' => null,
+                'demo_url' => 'https://mrizqys.web.id/perpus/utama/login.php',
+                'system_metrics' => null,
+                'is_featured' => true,
+                'sort_order' => 3,
+            ],
+        );
     }
 }

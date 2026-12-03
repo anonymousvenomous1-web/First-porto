@@ -41,7 +41,7 @@ class PortfolioFeatureTest extends TestCase
         $response->assertDontSee('LogPulse');
     }
 
-    public function test_seeded_personal_site_has_a_live_preview(): void
+    public function test_project_seeder_adds_projects_with_live_previews_idempotently(): void
     {
         $this->seed(ProjectSeeder::class);
         $this->seed(ProjectSeeder::class);
@@ -53,7 +53,13 @@ class PortfolioFeatureTest extends TestCase
         $response->assertSee('href="https://mrizqys.web.id"', false);
         $response->assertSee('Personal Website');
         $response->assertSee('A personal website with stories, projects, and a Spotify playlist.');
-        $this->assertDatabaseCount('projects', 1);
+        $response->assertSee('Travelguard');
+        $response->assertSee('href="https://mrizqys.web.id/Travel/travel/login.php"', false);
+        $response->assertSee('An accommodation and transport management app.');
+        $response->assertSee('E-Lib');
+        $response->assertSee('href="https://mrizqys.web.id/perpus/utama/login.php"', false);
+        $response->assertSee('An app for managing a library system.');
+        $this->assertDatabaseCount('projects', 3);
     }
 
     public function test_single_project_json_endpoint_returns_project_details(): void
