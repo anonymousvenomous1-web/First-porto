@@ -261,8 +261,8 @@
 
     <footer class="site-footer">
         <a class="wordmark" href="{{ route('portfolio.index') }}" aria-label="Kikii, return to the home page">
-            <span class="wordmark-symbol" aria-hidden="true">K</span>
-            <span>Kikii<span class="wordmark-domain">.dev</span></span>
+            <span class="wordmark-symbol" aria-hidden="true">Q</span>
+            <span>Kikii<span class="wordmark-domain">.Laravel</span></span>
         </a>
         <p>Made by Kiki in West Java.</p>
         <a class="footer-top-link" href="#top">Back to top</a>
